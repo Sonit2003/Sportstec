@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import axios from "axios";
 
 import {
@@ -17,6 +18,8 @@ function Login() {
   const [password, setPassword] =
     useState("");
 
+
+
   const handleLogin =
     async () => {
 
@@ -24,82 +27,139 @@ function Login() {
 
         const res =
           await axios.post(
+
             "http://localhost:5000/auth/login",
+
             {
               email,
               password
             }
+
           );
 
-        // save token
+
+        // Save token
         localStorage.setItem(
           "token",
           res.data.token
         );
 
+
         alert(
           "Login successful"
         );
 
-        // redirect
-        navigate("/events");
 
-      } catch (error) {
+        navigate(
+          "/events"
+        );
+
+      }
+
+      catch(error){
 
         alert(
           "Invalid credentials"
         );
 
-        console.log(error);
       }
+
     };
 
+
+
   return (
-    <div>
 
-      <h2>Login</h2>
+    <div className="container mt-5">
 
-      <input
-        placeholder="Email"
-        onChange={(e) =>
-          setEmail(
-            e.target.value
-          )
-        }
-      />
+      <div className="row justify-content-center">
 
-      <br /><br />
+        <div className="col-md-4">
 
-      <input
-        type="password"
-        placeholder="Password"
-        onChange={(e) =>
-          setPassword(
-            e.target.value
-          )
-        }
-      />
+          <div className="card shadow p-4">
 
-      <br /><br />
+            <h2 className="text-center mb-4">
 
-      <button
-        onClick={handleLogin}
-      >
-        Login
-      </button>
+              Login
 
-      <p>
+            </h2>
 
-        New user?
 
-        <Link to="/register">
-          Register here
-        </Link>
+            <input
 
-      </p>
+              className="form-control mb-3"
+
+              placeholder="Email"
+
+              onChange={(e)=>
+
+                setEmail(
+                  e.target.value
+                )
+
+              }
+
+            />
+
+
+            <input
+
+              type="password"
+
+              className="form-control mb-3"
+
+              placeholder="Password"
+
+              onChange={(e)=>
+
+                setPassword(
+                  e.target.value
+                )
+
+              }
+
+            />
+
+
+            <button
+
+              className=
+              "btn btn-primary w-100"
+
+              onClick=
+              {handleLogin}
+
+            >
+
+              Login
+
+            </button>
+
+
+            <p className="mt-3 text-center">
+
+              New User?
+
+              <Link
+                to="/register"
+              >
+
+                Register
+
+              </Link>
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
+
   );
+
 }
 
 export default Login;

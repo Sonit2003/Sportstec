@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import axios from "axios";
 
 import {
@@ -6,10 +7,12 @@ import {
   Link
 } from "react-router-dom";
 
+
 function Register() {
 
   const navigate =
     useNavigate();
+
 
   const [name, setName] =
     useState("");
@@ -20,94 +23,158 @@ function Register() {
   const [password, setPassword] =
     useState("");
 
+
+
   const handleRegister =
     async () => {
 
       try {
 
         await axios.post(
+
           "http://localhost:5000/auth/register",
+
           {
             name,
             email,
             password
           }
+
         );
+
 
         alert(
           "Registration successful"
         );
 
-        // redirect
-        navigate("/login");
 
-      } catch (error) {
+        navigate(
+          "/login"
+        );
+
+      }
+
+      catch(error){
 
         alert(
           "Registration failed"
         );
 
-        console.log(error);
       }
+
     };
 
+
+
   return (
-    <div>
 
-      <h2>Register</h2>
+    <div className="container mt-5">
 
-      <input
-        placeholder="Name"
-        onChange={(e) =>
-          setName(
-            e.target.value
-          )
-        }
-      />
+      <div className="row justify-content-center">
 
-      <br /><br />
+        <div className="col-md-4">
 
-      <input
-        placeholder="Email"
-        onChange={(e) =>
-          setEmail(
-            e.target.value
-          )
-        }
-      />
+          <div className="card shadow p-4">
 
-      <br /><br />
+            <h2 className="text-center mb-4">
 
-      <input
-        type="password"
-        placeholder="Password"
-        onChange={(e) =>
-          setPassword(
-            e.target.value
-          )
-        }
-      />
+              Register
 
-      <br /><br />
+            </h2>
 
-      <button
-        onClick={handleRegister}
-      >
-        Register
-      </button>
 
-      <p>
+            <input
 
-        Already have an account?
+              className="form-control mb-3"
 
-        <Link to="/login">
-          Login here
-        </Link>
+              placeholder="Name"
 
-      </p>
+              onChange={(e)=>
+
+                setName(
+                  e.target.value
+                )
+
+              }
+
+            />
+
+
+            <input
+
+              className="form-control mb-3"
+
+              placeholder="Email"
+
+              onChange={(e)=>
+
+                setEmail(
+                  e.target.value
+                )
+
+              }
+
+            />
+
+
+            <input
+
+              type="password"
+
+              className="form-control mb-3"
+
+              placeholder="Password"
+
+              onChange={(e)=>
+
+                setPassword(
+                  e.target.value
+                )
+
+              }
+
+            />
+
+
+            <button
+
+              className=
+              "btn btn-success w-100"
+
+              onClick=
+              {handleRegister}
+
+            >
+
+              Register
+
+            </button>
+
+
+            <p className="mt-3 text-center">
+
+              Already have an account?
+
+              <Link
+                to="/login"
+              >
+
+                Login
+
+              </Link>
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
+
   );
+
 }
 
 export default Register;
