@@ -13,7 +13,6 @@ function Register() {
   const navigate =
     useNavigate();
 
-
   const [name, setName] =
     useState("");
 
@@ -42,11 +41,9 @@ function Register() {
 
         );
 
-
         alert(
           "Registration successful"
         );
-
 
         navigate(
           "/login"
@@ -74,18 +71,17 @@ function Register() {
 
         <div className="col-md-4">
 
-          <div className="card shadow p-4">
+          <div className="card p-4 shadow">
 
-            <h2 className="text-center mb-4">
-
+            <h2 className="mb-4 text-center">
               Register
-
             </h2>
 
 
             <input
 
-              className="form-control mb-3"
+              className=
+              "form-control mb-3"
 
               placeholder="Name"
 
@@ -102,7 +98,8 @@ function Register() {
 
             <input
 
-              className="form-control mb-3"
+              className=
+              "form-control mb-3"
 
               placeholder="Email"
 
@@ -121,7 +118,8 @@ function Register() {
 
               type="password"
 
-              className="form-control mb-3"
+              className=
+              "form-control mb-3"
 
               placeholder="Password"
 
@@ -139,7 +137,7 @@ function Register() {
             <button
 
               className=
-              "btn btn-success w-100"
+              "btn btn-success"
 
               onClick=
               {handleRegister}
@@ -151,9 +149,9 @@ function Register() {
             </button>
 
 
-            <p className="mt-3 text-center">
+            <p className="mt-3">
 
-              Already have an account?
+              Already have account?
 
               <Link
                 to="/login"

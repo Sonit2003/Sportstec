@@ -1,13 +1,12 @@
 import {
+
   useEffect,
+
   useState
+
 } from "react";
 
 import axios from "axios";
-
-import {
-  jwtDecode
-} from "jwt-decode";
 
 
 function EventManager() {
@@ -15,40 +14,50 @@ function EventManager() {
   const [events, setEvents] =
     useState([]);
 
-  const [formData, setFormData] =
-    useState({
-
-      title: "",
-      location: "",
-      event_date: ""
-
-    });
+  const [roles, setRoles] =
+    useState([]);
 
   const [editingId, setEditingId] =
     useState(null);
 
+  const [formData, setFormData] =
+    useState({
+
+      title: "",
+
+      location: "",
+
+      event_date: ""
+
+    });
 
 
-  const token =
-    localStorage.getItem(
-      "token"
-    );
 
 
-  let userRole =
-    null;
+  const fetchProfile =
+    async () => {
 
-  if(token){
+      const res =
+        await axios.get(
 
-    const decoded =
-      jwtDecode(
-        token
+          "http://localhost:5000/auth/me",
+
+          {
+
+            withCredentials:
+            true
+
+          }
+
+        );
+
+
+      setRoles(
+        res.data.roles
       );
 
-    userRole =
-      decoded.role;
+    };
 
-  }
 
 
 
@@ -58,9 +67,17 @@ function EventManager() {
       const res =
         await axios.get(
 
-          "http://localhost:5000/events"
+          "http://localhost:5000/events",
+
+          {
+
+            withCredentials:
+            true
+
+          }
 
         );
+
 
       setEvents(
         res.data
@@ -70,11 +87,22 @@ function EventManager() {
 
 
 
+
   useEffect(() => {
+
+    fetchProfile();
 
     fetchEvents();
 
   }, []);
+
+
+
+
+  const isAdmin =
+    roles.includes(
+      "admin"
+    );
 
 
 
@@ -100,18 +128,6 @@ function EventManager() {
   const handleSubmit =
     async () => {
 
-      const config = {
-
-        headers: {
-
-          authorization:
-          token
-
-        }
-
-      };
-
-
       if(editingId){
 
         await axios.put(
@@ -120,7 +136,12 @@ function EventManager() {
 
           formData,
 
-          config
+          {
+
+            withCredentials:
+            true
+
+          }
 
         );
 
@@ -134,24 +155,17 @@ function EventManager() {
 
           formData,
 
-          config
+          {
+
+            withCredentials:
+            true
+
+          }
 
         );
 
       }
 
-
-      setFormData({
-
-        title: "",
-        location: "",
-        event_date: ""
-
-      });
-
-      setEditingId(
-        null
-      );
 
       fetchEvents();
 
@@ -167,6 +181,7 @@ function EventManager() {
       setEditingId(
         event.id
       );
+
 
       setFormData({
 
@@ -198,16 +213,13 @@ function EventManager() {
 
         {
 
-          headers: {
-
-            authorization:
-            token
-
-          }
+          withCredentials:
+          true
 
         }
 
       );
+
 
       fetchEvents();
 
@@ -219,11 +231,23 @@ function EventManager() {
 
 
   const handleLogout =
-    () => {
+    async () => {
 
-      localStorage.removeItem(
-        "token"
+      await axios.post(
+
+        "http://localhost:5000/auth/logout",
+
+        {},
+
+        {
+
+          withCredentials:
+          true
+
+        }
+
       );
+
 
       window.location.href =
         "/login";
@@ -256,25 +280,16 @@ function EventManager() {
 
 
 
+
       {
-        userRole === "admin"
+        isAdmin
         && (
 
-          <div className="card p-4 mb-4 shadow">
+          <div className="card p-4 mb-4">
 
-            <h3 className="mb-3">
+            <h3>
 
-              {
-                editingId
-                ?
-
-                "Update Event"
-
-                :
-
-                "Create Event"
-
-              }
+              Event Form
 
             </h3>
 
@@ -284,7 +299,7 @@ function EventManager() {
               name="title"
 
               className=
-              "form-control mb-3"
+              "form-control mb-2"
 
               placeholder="Title"
 
@@ -304,7 +319,7 @@ function EventManager() {
               name="location"
 
               className=
-              "form-control mb-3"
+              "form-control mb-2"
 
               placeholder="Location"
 
@@ -326,7 +341,7 @@ function EventManager() {
               name="event_date"
 
               className=
-              "form-control mb-3"
+              "form-control mb-2"
 
               value={
                 formData.event_date
@@ -350,17 +365,7 @@ function EventManager() {
 
             >
 
-              {
-                editingId
-                ?
-
-                "Update"
-
-                :
-
-                "Create"
-
-              }
+              Submit
 
             </button>
 
@@ -373,18 +378,20 @@ function EventManager() {
 
 
 
+
       {
         events.map(
+
           (event) => (
 
             <div
 
-              className=
-              "card p-3 mb-3 shadow"
-
               key={
                 event.id
               }
+
+              className=
+              "card p-3 mb-3"
 
             >
 
@@ -408,7 +415,7 @@ function EventManager() {
 
 
               {
-                userRole === "admin"
+                isAdmin
                 && (
 
                   <div>
@@ -430,6 +437,7 @@ function EventManager() {
                       Edit
 
                     </button>
+
 
 
                     <button

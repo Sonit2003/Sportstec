@@ -7,16 +7,22 @@ import {
   Link
 } from "react-router-dom";
 
+
 function Login() {
 
   const navigate =
     useNavigate();
+
 
   const [email, setEmail] =
     useState("");
 
   const [password, setPassword] =
     useState("");
+
+  const [loading, setLoading] =
+    useState(false);
+
 
 
 
@@ -25,23 +31,29 @@ function Login() {
 
       try {
 
-        const res =
-          await axios.post(
-
-            "http://localhost:5000/auth/login",
-
-            {
-              email,
-              password
-            }
-
-          );
+        setLoading(true);
 
 
-        // Save token
-        localStorage.setItem(
-          "token",
-          res.data.token
+        await axios.post(
+
+          "http://localhost:5000/auth/login",
+
+          {
+
+            email,
+
+            password
+
+          },
+
+          {
+
+            // Important for cookies
+            withCredentials:
+            true
+
+          }
+
         );
 
 
@@ -50,6 +62,7 @@ function Login() {
         );
 
 
+        // Redirect
         navigate(
           "/events"
         );
@@ -58,13 +71,33 @@ function Login() {
 
       catch(error){
 
+        console.log(
+          error
+        );
+
+
         alert(
-          "Invalid credentials"
+          error.response?.data
+          ?.message ||
+
+          "Login failed"
+        );
+
+      }
+
+      finally {
+
+        setLoading(
+          false
         );
 
       }
 
     };
+
+
+
+
 
 
 
@@ -85,40 +118,68 @@ function Login() {
             </h2>
 
 
+
+
+
             <input
 
-              className="form-control mb-3"
+              type="email"
 
-              placeholder="Email"
+              className=
+              "form-control mb-3"
+
+              placeholder=
+              "Enter email"
+
+              value={
+                email
+              }
 
               onChange={(e)=>
 
                 setEmail(
+
                   e.target.value
+
                 )
 
               }
 
             />
+
+
+
 
 
             <input
 
               type="password"
 
-              className="form-control mb-3"
+              className=
+              "form-control mb-3"
 
-              placeholder="Password"
+              placeholder=
+              "Enter password"
+
+              value={
+                password
+              }
 
               onChange={(e)=>
 
                 setPassword(
+
                   e.target.value
+
                 )
 
               }
 
             />
+
+
+
+
 
 
             <button
@@ -129,16 +190,39 @@ function Login() {
               onClick=
               {handleLogin}
 
+              disabled={
+                loading
+              }
+
             >
 
-              Login
+              {
+
+                loading
+
+                ?
+
+                "Logging in..."
+
+                :
+
+                "Login"
+
+              }
 
             </button>
 
 
-            <p className="mt-3 text-center">
+
+
+
+
+
+            <p className="text-center mt-3">
 
               New User?
+
+              {" "}
 
               <Link
                 to="/register"
